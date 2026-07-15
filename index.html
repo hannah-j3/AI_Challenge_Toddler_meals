@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="A simple toddler meal planner with breakfast, lunch, dinner and snack ideas."
+  />
+  <title>Tiny Tummies | Toddler Meal Ideas</title>
+
+  <style>
+    :root {
+      --cream: #fffaf2;
+      --paper: #ffffff;
+      --ink: #26332f;
+      --muted: #66756f;
+      --green: #3f7d63;
+      --green-dark: #285643;
+      --green-soft: #e8f4ed;
+      --orange: #f3a65a;
+      --orange-soft: #fff0df;
+      --pink-soft: #fdecee;
+      --blue-soft: #e8f2fb;
+      --yellow-soft: #fff7cf;
+      --border: #e7e1d7;
+      --shadow: 0 14px 35px rgba(38, 51, 47, 0.09);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0 10px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      min-height: 360px;
+      padding: 52px;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at top right, rgba(243, 166, 90, 0.23), transparent 32%),
+        linear-gradient(135deg, #ffffff 0%, #f4fbf7 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .note-chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .hero-visual {
+      display: grid;
+      place-items: center;
+      min-height: 250px;
+    }
+
+    .plate {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(280px, 76vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff;
+      border: 18px solid #eff5f1;
+      box-shadow: 0 20px 55px rgba(40, 86, 67, 0.16);
+    }
+
+    .plate::before,
+    .plate::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .plate::before {
+      width: 46%;
+      height: 46%;
+      top: 17%;
+      left: 15%;
+      background: var(--orange);
+      box-shadow:
+        92px 38px 0 -15px #79b28c,
+        38px 96px 0 -9px #f3d66b;
+    }
+
+    .plate::after {
+      width: 30px;
+      height: 30px;
+      top: 28%;
+      left: 29%;
+      background: #fff;
+      box-shadow: 60px 25px 0 #fff, 28px 72px 0 #fff;
+    }
+
+    main {
+      padding: 30px 0 72px;
+    }
+
+    .controls {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-bottom: 28px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 250, 242, 0.94);
+      border: 1px solid rgba(231, 225, 215, 0.9);
+      box-shadow: 0 10px 30px rgba(38, 51, 47, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-tabs,
+    .diet-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 750;
+      transition: 0.2s ease;
+    }
+
+    .filter-button:hover {
+      transform: translateY(-1px);
+      border-color: var(--green);
+    }
+
+    .filter-button.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+      box-shadow: 0 7px 16px rgba(63, 125, 99, 0.22);
+    }
+
+    .diet-filters .filter-button.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--ink);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: min(100%, 260px);
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(63, 125, 99, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .results-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 18px;
+      color: var(--muted);
+    }
+
+    .clear-button {
+      border: 0;
+      background: transparent;
+      color: var(--green-dark);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .recipe-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: 0 10px 24px rgba(38, 51, 47, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 130px;
+      padding: 20px;
+      background: var(--green-soft);
+    }
+
+    .recipe-card[data-category="breakfast"] .card-top {
+      background: var(--yellow-soft);
+    }
+
+    .recipe-card[data-category="lunch"] .card-top {
+      background: var(--blue-soft);
+    }
+
+    .recipe-card[data-category="dinner"] .card-top {
+      background: var(--pink-soft);
+    }
+
+    .recipe-card[data-category="snacks"] .card-top {
+      background: var(--orange-soft);
+    }
+
+    .meal-icon {
+      font-size: 3rem;
+      line-height: 1;
+      filter: drop-shadow(0 7px 8px rgba(38, 51, 47, 0.1));
+    }
+
+    .category-label {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 21px;
+    }
+
+    .card-body h3 {
+      margin-bottom: 8px;
+      font-size: 1.32rem;
+      line-height: 1.2;
+    }
+
+    .description {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      background: #f8f7f3;
+    }
+
+    .stat-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-weight: 850;
+      font-size: 0.95rem;
+    }
+
+
+    .difficulty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      color: var(--green-dark);
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .shopping-list {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .shopping-list li {
+      margin-bottom: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .tag.contains {
+      background: var(--orange-soft);
+      color: #7b4a1f;
+    }
+
+    .details {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    details summary {
+      cursor: pointer;
+      color: var(--green-dark);
+      font-weight: 850;
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary::after {
+      content: " +";
+    }
+
+    details[open] summary::after {
+      content: " −";
+    }
+
+    .detail-content {
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .detail-content strong {
+      color: var(--ink);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 50px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.65);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 24px 0 48px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .disclaimer {
+      max-width: 860px;
+      margin: 32px auto 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--orange);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    .meal-section {
+      margin-bottom: 42px;
+    }
+
+    .section-heading,
+    .planner-heading,
+    .shopping-panel-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2,
+    .planner-heading h2,
+    .shopping-panel h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      letter-spacing: -0.035em;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--green-dark);
+      font-size: 0.82rem;
+      font-weight: 850;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .recipe-carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(300px, 31%);
+      gap: 18px;
+      overflow-x: auto;
+      padding: 4px 4px 18px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--green) transparent;
+    }
+
+    .recipe-carousel .recipe-card {
+      scroll-snap-align: start;
+    }
+
+    .scroll-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .scroll-button,
+    .clear-plan-button,
+    .copy-button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .planner-button {
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-weight: 850;
+    }
+
+    .planner-button.selected {
+      background: var(--orange);
+      color: var(--ink);
+    }
+
+    .weekly-planner {
+      margin-top: 56px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .planner-heading {
+      align-items: flex-start;
+    }
+
+    .planner-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .selected-recipes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 46px;
+      margin-bottom: 24px;
+    }
+
+    .selected-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .selected-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 900;
+    }
+
+    .planner-placeholder {
+      color: var(--muted);
+    }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 110px repeat(7, minmax(140px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+    }
+
+    .planner-cell,
+    .planner-header,
+    .planner-row-label {
+      min-height: 84px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fbfaf7;
+    }
+
+    .planner-header,
+    .planner-row-label {
+      min-height: auto;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      background: var(--green-soft);
+    }
+
+    .planner-cell select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: white;
+      color: var(--ink);
+    }
+
+    .shopping-panel {
+      margin-top: 30px;
+      padding: 22px;
+      border-radius: 20px;
+      background: var(--orange-soft);
+    }
+
+    #weekly-shopping-list {
+      columns: 2;
+      column-gap: 40px;
+      padding-left: 20px;
+    }
+
+    #weekly-shopping-list li {
+      margin-bottom: 7px;
+      break-inside: avoid;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 38px 30px;
+      }
+
+      .hero-visual {
+        min-height: 210px;
+      }
+
+      .plate {
+        width: 220px;
+      }
+
+      .recipe-carousel {
+        grid-auto-columns: minmax(290px, 48%);
+      }
+
+      #weekly-shopping-list {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        width: min(100% - 20px, 1180px);
+      }
+
+      header {
+        padding-top: 10px;
+      }
+
+      .hero {
+        padding: 30px 22px;
+        border-radius: 24px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      h1 {
+        font-size: 3rem;
+      }
+
+      .controls {
+        position: static;
+        padding: 14px;
+      }
+
+      .control-row {
+        align-items: stretch;
+      }
+
+      .category-tabs,
+      .diet-filters {
+        width: 100%;
+      }
+
+      .filter-button {
+        flex: 1 1 auto;
+      }
+
+      .search-wrap {
+        max-width: none;
+      }
+
+      .recipe-carousel {
+        grid-auto-columns: 88%;
+      }
+
+      .weekly-planner {
+        padding: 20px 14px;
+      }
+
+      .section-heading,
+      .planner-heading,
+      .shopping-panel-heading {
+        align-items: flex-start;
+      }
+
+      .results-bar {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">🥕 Easy family inspiration</span>
+        <h1>Tiny Tummies</h1>
+        <p>
+          Simple toddler meal ideas for busy parents. Browse breakfast, lunch,
+          dinner and snacks, then filter by dietary needs, preparation time and
+          fruit-and-veg portions.
+        </p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="plate"></div>
+      </div>
+    </section>
+  </header>
+
+  <main class="page-shell">
+    <section class="controls" aria-label="Recipe filters">
+      <div class="control-row">
+        <div class="category-tabs" aria-label="Meal categories">
+          <button class="filter-button active" type="button" data-category-filter="all">All meals</button>
+          <button class="filter-button" type="button" data-category-filter="breakfast">Breakfast</button>
+          <button class="filter-button" type="button" data-category-filter="lunch">Lunch</button>
+          <button class="filter-button" type="button" data-category-filter="dinner">Dinner</button>
+          <button class="filter-button" type="button" data-category-filter="snacks">Snacks</button>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="hidden" for="recipe-search">Search recipes</label>
+          <input id="recipe-search" type="search" placeholder="Search meal ideas..." />
+        </div>
+      </div>
+
+      <div class="control-row" style="margin-top: 12px;">
+        <div class="diet-filters" aria-label="Dietary filters">
+          <button class="filter-button" type="button" data-diet-filter="vegetarian">Vegetarian</button>
+          <button class="filter-button" type="button" data-diet-filter="vegan">Vegan</button>
+          <button class="filter-button" type="button" data-diet-filter="milk">Contains milk</button>
+          <button class="filter-button" type="button" data-diet-filter="nuts">Contains nuts</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <strong id="results-count">12 meal ideas</strong>
+      <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
+    </div>
+
+    
+    <section class="meal-section" data-section="breakfast">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">🌅 Meal ideas</span>
+          <h2>Breakfast</h2>
+        </div>
+        <div class="scroll-controls">
+          <button type="button" class="scroll-button" data-scroll="breakfast" data-direction="-1" aria-label="Scroll breakfast left">←</button>
+          <button type="button" class="scroll-button" data-scroll="breakfast" data-direction="1" aria-label="Scroll breakfast right">→</button>
+        </div>
+      </div>
+      <div class="recipe-carousel" id="breakfast-carousel">
+        
+      <article class="recipe-card" data-category="breakfast" data-tags="vegetarian milk" data-search="banana oat pancakes soft mini pancakes made with banana, oats, egg and milk.">
+        <div class="card-top">
+          <span class="meal-icon">🥞</span>
+          <span class="category-label">Breakfast</span>
+        </div>
+        <div class="card-body">
+          <h3>Banana Oat Pancakes</h3>
+          <p class="description">Soft mini pancakes made with banana, oats, egg and milk.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">15 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="banana-oat-pancakes">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 ripe banana</li>
+<li>1 egg</li>
+<li>40g oats</li>
+<li>2 tbsp milk</li>
+<li>A little oil or butter</li></ul>
+              <p><strong>Equipment:</strong> Mixing bowl, fork, frying pan and spatula.</p>
+              <p><strong>Serve with:</strong> Berries and plain yoghurt.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="breakfast" data-tags="vegetarian vegan nuts" data-search="apple cinnamon overnight oats creamy oats with grated apple, cinnamon and nut butter.">
+        <div class="card-top">
+          <span class="meal-icon">🍎</span>
+          <span class="category-label">Breakfast</span>
+        </div>
+        <div class="card-body">
+          <h3>Apple Cinnamon Overnight Oats</h3>
+          <p class="description">Creamy oats with grated apple, cinnamon and nut butter.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">5 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span><span class="tag contains">Contains nuts</span></div>
+          <button class="planner-button" type="button" data-recipe-id="apple-cinnamon-oats">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>40g oats</li>
+<li>1 small apple, grated</li>
+<li>120ml oat milk</li>
+<li>1 tsp smooth nut butter</li>
+<li>A pinch of cinnamon</li></ul>
+              <p><strong>Equipment:</strong> Bowl or jar, grater and spoon.</p>
+              <p><strong>Serve with:</strong> Soft pear slices.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="breakfast" data-tags="vegetarian milk" data-search="berry yoghurt breakfast pot layers of yoghurt, crushed berries and soft toasted oats.">
+        <div class="card-top">
+          <span class="meal-icon">🫐</span>
+          <span class="category-label">Breakfast</span>
+        </div>
+        <div class="card-body">
+          <h3>Berry Yoghurt Breakfast Pot</h3>
+          <p class="description">Layers of yoghurt, crushed berries and soft toasted oats.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">5 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="berry-yoghurt-pot">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>100g plain yoghurt</li>
+<li>A small handful of berries</li>
+<li>2 tbsp oats</li>
+<li>1/2 banana</li></ul>
+              <p><strong>Equipment:</strong> Small bowl, fork and spoon.</p>
+              <p><strong>Serve with:</strong> Soft banana rounds.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="breakfast" data-tags="vegetarian milk" data-search="egg & spinach breakfast muffins soft baked egg cups with spinach, tomato and cheese.">
+        <div class="card-top">
+          <span class="meal-icon">🍳</span>
+          <span class="category-label">Breakfast</span>
+        </div>
+        <div class="card-body">
+          <h3>Egg & Spinach Breakfast Muffins</h3>
+          <p class="description">Soft baked egg cups with spinach, tomato and cheese.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">25 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="egg-spinach-muffins">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>2 eggs</li>
+<li>A handful of spinach</li>
+<li>2 cherry tomatoes</li>
+<li>20g grated cheese</li>
+<li>A little oil</li></ul>
+              <p><strong>Equipment:</strong> Mixing bowl, whisk and muffin tray.</p>
+              <p><strong>Serve with:</strong> Toast fingers.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="breakfast" data-tags="vegetarian vegan" data-search="peach chia pudding a soft make-ahead breakfast with peach and oat milk.">
+        <div class="card-top">
+          <span class="meal-icon">🍑</span>
+          <span class="category-label">Breakfast</span>
+        </div>
+        <div class="card-body">
+          <h3>Peach Chia Pudding</h3>
+          <p class="description">A soft make-ahead breakfast with peach and oat milk.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">5 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="peach-chia-pudding">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>2 tbsp chia seeds</li>
+<li>120ml oat milk</li>
+<li>1/2 ripe peach</li>
+<li>A little vanilla</li></ul>
+              <p><strong>Equipment:</strong> Small bowl, spoon and fridge.</p>
+              <p><strong>Serve with:</strong> Soft oat fingers.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="meal-section" data-section="lunch">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">☀️ Meal ideas</span>
+          <h2>Lunch</h2>
+        </div>
+        <div class="scroll-controls">
+          <button type="button" class="scroll-button" data-scroll="lunch" data-direction="-1" aria-label="Scroll lunch left">←</button>
+          <button type="button" class="scroll-button" data-scroll="lunch" data-direction="1" aria-label="Scroll lunch right">→</button>
+        </div>
+      </div>
+      <div class="recipe-carousel" id="lunch-carousel">
+        
+      <article class="recipe-card" data-category="lunch" data-tags="vegetarian milk" data-search="hidden veg cheese toastie a crispy toastie filled with cheese, grated carrot and courgette.">
+        <div class="card-top">
+          <span class="meal-icon">🥪</span>
+          <span class="category-label">Lunch</span>
+        </div>
+        <div class="card-body">
+          <h3>Hidden Veg Cheese Toastie</h3>
+          <p class="description">A crispy toastie filled with cheese, grated carrot and courgette.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">12 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="hidden-veg-toastie">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>2 slices of bread</li>
+<li>30g grated cheese</li>
+<li>1/4 carrot, grated</li>
+<li>1/4 courgette, grated</li>
+<li>A little butter</li></ul>
+              <p><strong>Equipment:</strong> Grater, chopping board and frying pan or sandwich press.</p>
+              <p><strong>Serve with:</strong> Cucumber sticks.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="lunch" data-tags="vegetarian vegan" data-search="sweet potato chickpea bites soft baked bites that are easy for little hands to hold.">
+        <div class="card-top">
+          <span class="meal-icon">🍠</span>
+          <span class="category-label">Lunch</span>
+        </div>
+        <div class="card-body">
+          <h3>Sweet Potato Chickpea Bites</h3>
+          <p class="description">Soft baked bites that are easy for little hands to hold.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">25 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1.5 portions</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="sweet-potato-bites">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 small sweet potato</li>
+<li>100g chickpeas</li>
+<li>2 tbsp breadcrumbs</li>
+<li>1 tsp olive oil</li>
+<li>A pinch of mild paprika</li></ul>
+              <p><strong>Equipment:</strong> Saucepan, bowl, masher and baking tray.</p>
+              <p><strong>Serve with:</strong> Avocado mash.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="lunch" data-tags="vegetarian milk" data-search="mini rainbow pasta salad small pasta shapes with peas, sweetcorn, tomato and cream cheese.">
+        <div class="card-top">
+          <span class="meal-icon">🍝</span>
+          <span class="category-label">Lunch</span>
+        </div>
+        <div class="card-body">
+          <h3>Mini Rainbow Pasta Salad</h3>
+          <p class="description">Small pasta shapes with peas, sweetcorn, tomato and cream cheese.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">15 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">2 portions</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="rainbow-pasta-salad">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>50g small pasta shapes</li>
+<li>2 tbsp peas</li>
+<li>2 tbsp sweetcorn</li>
+<li>3 cherry tomatoes</li>
+<li>1 tbsp cream cheese</li></ul>
+              <p><strong>Equipment:</strong> Saucepan, colander, chopping board and bowl.</p>
+              <p><strong>Serve with:</strong> Soft fruit.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="lunch" data-tags="vegetarian vegan" data-search="hummus & veg pinwheels soft tortilla spirals with hummus and finely grated vegetables.">
+        <div class="card-top">
+          <span class="meal-icon">🌯</span>
+          <span class="category-label">Lunch</span>
+        </div>
+        <div class="card-body">
+          <h3>Hummus & Veg Pinwheels</h3>
+          <p class="description">Soft tortilla spirals with hummus and finely grated vegetables.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">10 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="hummus-pinwheels">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 small tortilla</li>
+<li>2 tbsp hummus</li>
+<li>1/4 carrot, grated</li>
+<li>A little cucumber</li>
+<li>A handful of spinach</li></ul>
+              <p><strong>Equipment:</strong> Chopping board, grater and knife.</p>
+              <p><strong>Serve with:</strong> Soft tomato wedges.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="lunch" data-tags="" data-search="salmon & pea potato cakes soft fish cakes with potato and peas.">
+        <div class="card-top">
+          <span class="meal-icon">🐟</span>
+          <span class="category-label">Lunch</span>
+        </div>
+        <div class="card-body">
+          <h3>Salmon & Pea Potato Cakes</h3>
+          <p class="description">Soft fish cakes with potato and peas.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">30 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"></div>
+          <button class="planner-button" type="button" data-recipe-id="salmon-potato-cakes">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 medium potato</li>
+<li>60g cooked salmon</li>
+<li>2 tbsp peas</li>
+<li>1 egg</li>
+<li>2 tbsp breadcrumbs</li></ul>
+              <p><strong>Equipment:</strong> Saucepan, bowl, masher and frying pan.</p>
+              <p><strong>Serve with:</strong> Steamed broccoli.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="meal-section" data-section="dinner">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">🌙 Meal ideas</span>
+          <h2>Dinner</h2>
+        </div>
+        <div class="scroll-controls">
+          <button type="button" class="scroll-button" data-scroll="dinner" data-direction="-1" aria-label="Scroll dinner left">←</button>
+          <button type="button" class="scroll-button" data-scroll="dinner" data-direction="1" aria-label="Scroll dinner right">→</button>
+        </div>
+      </div>
+      <div class="recipe-carousel" id="dinner-carousel">
+        
+      <article class="recipe-card" data-category="dinner" data-tags="vegetarian milk" data-search="creamy broccoli pasta a mild cheesy pasta sauce blended with broccoli and peas.">
+        <div class="card-top">
+          <span class="meal-icon">🥦</span>
+          <span class="category-label">Dinner</span>
+        </div>
+        <div class="card-body">
+          <h3>Creamy Broccoli Pasta</h3>
+          <p class="description">A mild cheesy pasta sauce blended with broccoli and peas.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">20 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">2 portions</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="creamy-broccoli-pasta">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>60g pasta</li>
+<li>1/2 small broccoli</li>
+<li>2 tbsp peas</li>
+<li>2 tbsp cream cheese</li>
+<li>A small handful of grated cheese</li></ul>
+              <p><strong>Equipment:</strong> Saucepan, colander and blender.</p>
+              <p><strong>Serve with:</strong> Soft garlic bread fingers.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="dinner" data-tags="vegetarian vegan" data-search="lentil & tomato cottage pie a soft lentil and vegetable filling topped with fluffy potato.">
+        <div class="card-top">
+          <span class="meal-icon">🥧</span>
+          <span class="category-label">Dinner</span>
+        </div>
+        <div class="card-body">
+          <h3>Lentil & Tomato Cottage Pie</h3>
+          <p class="description">A soft lentil and vegetable filling topped with fluffy potato.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">40 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">3 portions</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="lentil-cottage-pie">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>100g cooked lentils</li>
+<li>1 small carrot</li>
+<li>1/2 tin chopped tomatoes</li>
+<li>1 medium potato</li>
+<li>1 tsp olive oil</li></ul>
+              <p><strong>Equipment:</strong> Saucepan, potato masher and ovenproof dish.</p>
+              <p><strong>Serve with:</strong> Steamed green beans.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="dinner" data-tags="" data-search="chicken & veg rice bowl tender chicken, rice and finely chopped vegetables in a mild sauce.">
+        <div class="card-top">
+          <span class="meal-icon">🍚</span>
+          <span class="category-label">Dinner</span>
+        </div>
+        <div class="card-body">
+          <h3>Chicken & Veg Rice Bowl</h3>
+          <p class="description">Tender chicken, rice and finely chopped vegetables in a mild sauce.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">25 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">2 portions</span></div>
+          </div>
+          <div class="tags"></div>
+          <button class="planner-button" type="button" data-recipe-id="chicken-rice-bowl">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>60g chicken breast</li>
+<li>50g rice</li>
+<li>1/4 red pepper</li>
+<li>1/2 small carrot</li>
+<li>2 tbsp peas</li>
+<li>1 tsp low-salt soy sauce</li></ul>
+              <p><strong>Equipment:</strong> Chopping board, saucepan and frying pan.</p>
+              <p><strong>Serve with:</strong> Avocado slices.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="dinner" data-tags="vegetarian vegan" data-search="mild bean chilli a gentle tomato and bean chilli served with rice.">
+        <div class="card-top">
+          <span class="meal-icon">🫘</span>
+          <span class="category-label">Dinner</span>
+        </div>
+        <div class="card-body">
+          <h3>Mild Bean Chilli</h3>
+          <p class="description">A gentle tomato and bean chilli served with rice.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">30 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">3 portions</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="mild-bean-chilli">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1/2 tin mixed beans</li>
+<li>1/2 tin chopped tomatoes</li>
+<li>1/4 red pepper</li>
+<li>1/2 small carrot</li>
+<li>50g rice</li></ul>
+              <p><strong>Equipment:</strong> Chopping board and two saucepans.</p>
+              <p><strong>Serve with:</strong> Avocado and plain yoghurt.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="dinner" data-tags="" data-search="turkey meatballs in tomato sauce soft turkey meatballs with a hidden vegetable tomato sauce.">
+        <div class="card-top">
+          <span class="meal-icon">🍲</span>
+          <span class="category-label">Dinner</span>
+        </div>
+        <div class="card-body">
+          <h3>Turkey Meatballs in Tomato Sauce</h3>
+          <p class="description">Soft turkey meatballs with a hidden vegetable tomato sauce.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">35 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">2 portions</span></div>
+          </div>
+          <div class="tags"></div>
+          <button class="planner-button" type="button" data-recipe-id="turkey-meatballs">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>100g turkey mince</li>
+<li>1 tbsp breadcrumbs</li>
+<li>1/2 egg</li>
+<li>1/2 tin chopped tomatoes</li>
+<li>1/2 grated courgette</li>
+<li>50g pasta</li></ul>
+              <p><strong>Equipment:</strong> Mixing bowl, frying pan and saucepan.</p>
+              <p><strong>Serve with:</strong> Small pasta shapes.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="meal-section" data-section="snacks">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">🍓 Meal ideas</span>
+          <h2>Snacks</h2>
+        </div>
+        <div class="scroll-controls">
+          <button type="button" class="scroll-button" data-scroll="snacks" data-direction="-1" aria-label="Scroll snacks left">←</button>
+          <button type="button" class="scroll-button" data-scroll="snacks" data-direction="1" aria-label="Scroll snacks right">→</button>
+        </div>
+      </div>
+      <div class="recipe-carousel" id="snacks-carousel">
+        
+      <article class="recipe-card" data-category="snacks" data-tags="vegetarian vegan" data-search="frozen fruit pops blended berries, banana and oat milk frozen into mini lollies.">
+        <div class="card-top">
+          <span class="meal-icon">🍓</span>
+          <span class="category-label">Snacks</span>
+        </div>
+        <div class="card-body">
+          <h3>Frozen Fruit Pops</h3>
+          <p class="description">Blended berries, banana and oat milk frozen into mini lollies.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">5 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="frozen-fruit-pops">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 banana</li>
+<li>A handful of berries</li>
+<li>100ml oat milk</li></ul>
+              <p><strong>Equipment:</strong> Blender and mini ice-lolly moulds.</p>
+              <p><strong>Serve with:</strong> A small oatcake.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="snacks" data-tags="vegetarian milk nuts" data-search="apple & nut butter rounds thin apple slices spread with smooth nut butter and yoghurt.">
+        <div class="card-top">
+          <span class="meal-icon">🍏</span>
+          <span class="category-label">Snacks</span>
+        </div>
+        <div class="card-body">
+          <h3>Apple & Nut Butter Rounds</h3>
+          <p class="description">Thin apple slices spread with smooth nut butter and yoghurt.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">5 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span><span class="tag contains">Contains nuts</span></div>
+          <button class="planner-button" type="button" data-recipe-id="apple-nut-rounds">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 small apple</li>
+<li>1 tbsp smooth nut butter</li>
+<li>2 tbsp plain yoghurt</li></ul>
+              <p><strong>Equipment:</strong> Chopping board, knife and spoon.</p>
+              <p><strong>Serve with:</strong> Use very thin or softly cooked apple.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="snacks" data-tags="vegetarian milk" data-search="cheesy courgette muffins soft savoury muffins with courgette, cheese and egg.">
+        <div class="card-top">
+          <span class="meal-icon">🧁</span>
+          <span class="category-label">Snacks</span>
+        </div>
+        <div class="card-body">
+          <h3>Cheesy Courgette Muffins</h3>
+          <p class="description">Soft savoury muffins with courgette, cheese and egg.</p>
+          <div class="difficulty">Difficulty: Medium</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">30 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">0.5 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag contains">Contains milk</span></div>
+          <button class="planner-button" type="button" data-recipe-id="courgette-muffins">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1/2 courgette, grated</li>
+<li>60g self-raising flour</li>
+<li>1 egg</li>
+<li>40g grated cheese</li>
+<li>2 tbsp milk</li></ul>
+              <p><strong>Equipment:</strong> Grater, mixing bowl and muffin tray.</p>
+              <p><strong>Serve with:</strong> Tomato wedges.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="snacks" data-tags="vegetarian vegan" data-search="banana oat bars soft baked bars made with banana, oats and raisins.">
+        <div class="card-top">
+          <span class="meal-icon">🍌</span>
+          <span class="category-label">Snacks</span>
+        </div>
+        <div class="card-body">
+          <h3>Banana Oat Bars</h3>
+          <p class="description">Soft baked bars made with banana, oats and raisins.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">25 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="banana-oat-bars">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1 ripe banana</li>
+<li>80g oats</li>
+<li>1 tbsp raisins</li>
+<li>1 tbsp oat milk</li>
+<li>A pinch of cinnamon</li></ul>
+              <p><strong>Equipment:</strong> Mixing bowl, fork and small baking tin.</p>
+              <p><strong>Serve with:</strong> Plain yoghurt or fruit.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card" data-category="snacks" data-tags="vegetarian vegan" data-search="avocado crackers soft crackers topped with mashed avocado and tomato.">
+        <div class="card-top">
+          <span class="meal-icon">🥑</span>
+          <span class="category-label">Snacks</span>
+        </div>
+        <div class="card-body">
+          <h3>Avocado Crackers</h3>
+          <p class="description">Soft crackers topped with mashed avocado and tomato.</p>
+          <div class="difficulty">Difficulty: Easy</div>
+          <div class="quick-stats">
+            <div class="stat"><span class="stat-label">Prep time</span><span class="stat-value">5 mins</span></div>
+            <div class="stat"><span class="stat-label">Fruit & veg</span><span class="stat-value">1 portion</span></div>
+          </div>
+          <div class="tags"><span class="tag ">Vegetarian</span><span class="tag ">Vegan</span></div>
+          <button class="planner-button" type="button" data-recipe-id="avocado-crackers">Add to weekly plan</button>
+          <details class="details">
+            <summary>Ingredients, equipment and serving idea</summary>
+            <div class="detail-content">
+              <p><strong>Shopping list:</strong></p>
+              <ul class="shopping-list"><li>1/2 avocado</li>
+<li>2 soft crackers</li>
+<li>2 cherry tomatoes</li>
+<li>A squeeze of lemon</li></ul>
+              <p><strong>Equipment:</strong> Small bowl, fork and knife.</p>
+              <p><strong>Serve with:</strong> Cucumber sticks.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="weekly-planner" id="weekly-planner">
+      <div class="planner-heading">
+        <div>
+          <span class="section-kicker">📅 Plan ahead</span>
+          <h2>Build your weekly meal plan</h2>
+          <p>Select recipes from the cards above, then assign each one to a day and meal slot.</p>
+        </div>
+        <button type="button" class="clear-plan-button" id="clear-plan">Clear plan</button>
+      </div>
+
+      <div class="planner-grid" id="planner-grid"></div>
+
+      <div class="shopping-panel">
+        <div class="shopping-panel-heading">
+          <div>
+            <span class="section-kicker">🛒 Combined list</span>
+            <h2>Weekly shopping list</h2>
+          </div>
+          <button type="button" class="copy-button" id="copy-shopping-list">Copy list</button>
+        </div>
+        <ul id="weekly-shopping-list">
+          <li>Select and schedule recipes to create your list.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="empty-state" id="empty-state">
+      <h2>No meals found</h2>
+      <p>Try removing a filter or searching for a different ingredient.</p>
+    </div>
+
+
+    <aside class="disclaimer">
+      <strong>Food safety note:</strong> Always adapt textures and portion sizes to your child’s age and eating ability.
+      Check ingredients carefully for allergies, supervise children while eating, and follow current guidance on choking risks.
+    </aside>
+  </main>
+
+  <footer class="page-shell">
+    Made for busy grown-ups and hungry little people.
+  </footer>
+
+  <script>
+    const recipes = [{"id": "banana-oat-pancakes", "category": "breakfast", "icon": "🥞", "title": "Banana Oat Pancakes", "description": "Soft mini pancakes made with banana, oats, egg and milk.", "time": "15 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "milk"], "ingredients": ["1 ripe banana", "1 egg", "40g oats", "2 tbsp milk", "A little oil or butter"], "equipment": "Mixing bowl, fork, frying pan and spatula.", "serve": "Berries and plain yoghurt."}, {"id": "apple-cinnamon-oats", "category": "breakfast", "icon": "🍎", "title": "Apple Cinnamon Overnight Oats", "description": "Creamy oats with grated apple, cinnamon and nut butter.", "time": "5 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "vegan", "nuts"], "ingredients": ["40g oats", "1 small apple, grated", "120ml oat milk", "1 tsp smooth nut butter", "A pinch of cinnamon"], "equipment": "Bowl or jar, grater and spoon.", "serve": "Soft pear slices."}, {"id": "berry-yoghurt-pot", "category": "breakfast", "icon": "🫐", "title": "Berry Yoghurt Breakfast Pot", "description": "Layers of yoghurt, crushed berries and soft toasted oats.", "time": "5 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "milk"], "ingredients": ["100g plain yoghurt", "A small handful of berries", "2 tbsp oats", "1/2 banana"], "equipment": "Small bowl, fork and spoon.", "serve": "Soft banana rounds."}, {"id": "egg-spinach-muffins", "category": "breakfast", "icon": "🍳", "title": "Egg & Spinach Breakfast Muffins", "description": "Soft baked egg cups with spinach, tomato and cheese.", "time": "25 mins", "fruitveg": "1 portion", "difficulty": "Medium", "tags": ["vegetarian", "milk"], "ingredients": ["2 eggs", "A handful of spinach", "2 cherry tomatoes", "20g grated cheese", "A little oil"], "equipment": "Mixing bowl, whisk and muffin tray.", "serve": "Toast fingers."}, {"id": "peach-chia-pudding", "category": "breakfast", "icon": "🍑", "title": "Peach Chia Pudding", "description": "A soft make-ahead breakfast with peach and oat milk.", "time": "5 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "vegan"], "ingredients": ["2 tbsp chia seeds", "120ml oat milk", "1/2 ripe peach", "A little vanilla"], "equipment": "Small bowl, spoon and fridge.", "serve": "Soft oat fingers."}, {"id": "hidden-veg-toastie", "category": "lunch", "icon": "🥪", "title": "Hidden Veg Cheese Toastie", "description": "A crispy toastie filled with cheese, grated carrot and courgette.", "time": "12 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "milk"], "ingredients": ["2 slices of bread", "30g grated cheese", "1/4 carrot, grated", "1/4 courgette, grated", "A little butter"], "equipment": "Grater, chopping board and frying pan or sandwich press.", "serve": "Cucumber sticks."}, {"id": "sweet-potato-bites", "category": "lunch", "icon": "🍠", "title": "Sweet Potato Chickpea Bites", "description": "Soft baked bites that are easy for little hands to hold.", "time": "25 mins", "fruitveg": "1.5 portions", "difficulty": "Medium", "tags": ["vegetarian", "vegan"], "ingredients": ["1 small sweet potato", "100g chickpeas", "2 tbsp breadcrumbs", "1 tsp olive oil", "A pinch of mild paprika"], "equipment": "Saucepan, bowl, masher and baking tray.", "serve": "Avocado mash."}, {"id": "rainbow-pasta-salad", "category": "lunch", "icon": "🍝", "title": "Mini Rainbow Pasta Salad", "description": "Small pasta shapes with peas, sweetcorn, tomato and cream cheese.", "time": "15 mins", "fruitveg": "2 portions", "difficulty": "Easy", "tags": ["vegetarian", "milk"], "ingredients": ["50g small pasta shapes", "2 tbsp peas", "2 tbsp sweetcorn", "3 cherry tomatoes", "1 tbsp cream cheese"], "equipment": "Saucepan, colander, chopping board and bowl.", "serve": "Soft fruit."}, {"id": "hummus-pinwheels", "category": "lunch", "icon": "🌯", "title": "Hummus & Veg Pinwheels", "description": "Soft tortilla spirals with hummus and finely grated vegetables.", "time": "10 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "vegan"], "ingredients": ["1 small tortilla", "2 tbsp hummus", "1/4 carrot, grated", "A little cucumber", "A handful of spinach"], "equipment": "Chopping board, grater and knife.", "serve": "Soft tomato wedges."}, {"id": "salmon-potato-cakes", "category": "lunch", "icon": "🐟", "title": "Salmon & Pea Potato Cakes", "description": "Soft fish cakes with potato and peas.", "time": "30 mins", "fruitveg": "1 portion", "difficulty": "Medium", "tags": [], "ingredients": ["1 medium potato", "60g cooked salmon", "2 tbsp peas", "1 egg", "2 tbsp breadcrumbs"], "equipment": "Saucepan, bowl, masher and frying pan.", "serve": "Steamed broccoli."}, {"id": "creamy-broccoli-pasta", "category": "dinner", "icon": "🥦", "title": "Creamy Broccoli Pasta", "description": "A mild cheesy pasta sauce blended with broccoli and peas.", "time": "20 mins", "fruitveg": "2 portions", "difficulty": "Easy", "tags": ["vegetarian", "milk"], "ingredients": ["60g pasta", "1/2 small broccoli", "2 tbsp peas", "2 tbsp cream cheese", "A small handful of grated cheese"], "equipment": "Saucepan, colander and blender.", "serve": "Soft garlic bread fingers."}, {"id": "lentil-cottage-pie", "category": "dinner", "icon": "🥧", "title": "Lentil & Tomato Cottage Pie", "description": "A soft lentil and vegetable filling topped with fluffy potato.", "time": "40 mins", "fruitveg": "3 portions", "difficulty": "Medium", "tags": ["vegetarian", "vegan"], "ingredients": ["100g cooked lentils", "1 small carrot", "1/2 tin chopped tomatoes", "1 medium potato", "1 tsp olive oil"], "equipment": "Saucepan, potato masher and ovenproof dish.", "serve": "Steamed green beans."}, {"id": "chicken-rice-bowl", "category": "dinner", "icon": "🍚", "title": "Chicken & Veg Rice Bowl", "description": "Tender chicken, rice and finely chopped vegetables in a mild sauce.", "time": "25 mins", "fruitveg": "2 portions", "difficulty": "Medium", "tags": [], "ingredients": ["60g chicken breast", "50g rice", "1/4 red pepper", "1/2 small carrot", "2 tbsp peas", "1 tsp low-salt soy sauce"], "equipment": "Chopping board, saucepan and frying pan.", "serve": "Avocado slices."}, {"id": "mild-bean-chilli", "category": "dinner", "icon": "🫘", "title": "Mild Bean Chilli", "description": "A gentle tomato and bean chilli served with rice.", "time": "30 mins", "fruitveg": "3 portions", "difficulty": "Easy", "tags": ["vegetarian", "vegan"], "ingredients": ["1/2 tin mixed beans", "1/2 tin chopped tomatoes", "1/4 red pepper", "1/2 small carrot", "50g rice"], "equipment": "Chopping board and two saucepans.", "serve": "Avocado and plain yoghurt."}, {"id": "turkey-meatballs", "category": "dinner", "icon": "🍲", "title": "Turkey Meatballs in Tomato Sauce", "description": "Soft turkey meatballs with a hidden vegetable tomato sauce.", "time": "35 mins", "fruitveg": "2 portions", "difficulty": "Medium", "tags": [], "ingredients": ["100g turkey mince", "1 tbsp breadcrumbs", "1/2 egg", "1/2 tin chopped tomatoes", "1/2 grated courgette", "50g pasta"], "equipment": "Mixing bowl, frying pan and saucepan.", "serve": "Small pasta shapes."}, {"id": "frozen-fruit-pops", "category": "snacks", "icon": "🍓", "title": "Frozen Fruit Pops", "description": "Blended berries, banana and oat milk frozen into mini lollies.", "time": "5 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "vegan"], "ingredients": ["1 banana", "A handful of berries", "100ml oat milk"], "equipment": "Blender and mini ice-lolly moulds.", "serve": "A small oatcake."}, {"id": "apple-nut-rounds", "category": "snacks", "icon": "🍏", "title": "Apple & Nut Butter Rounds", "description": "Thin apple slices spread with smooth nut butter and yoghurt.", "time": "5 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "milk", "nuts"], "ingredients": ["1 small apple", "1 tbsp smooth nut butter", "2 tbsp plain yoghurt"], "equipment": "Chopping board, knife and spoon.", "serve": "Use very thin or softly cooked apple."}, {"id": "courgette-muffins", "category": "snacks", "icon": "🧁", "title": "Cheesy Courgette Muffins", "description": "Soft savoury muffins with courgette, cheese and egg.", "time": "30 mins", "fruitveg": "0.5 portion", "difficulty": "Medium", "tags": ["vegetarian", "milk"], "ingredients": ["1/2 courgette, grated", "60g self-raising flour", "1 egg", "40g grated cheese", "2 tbsp milk"], "equipment": "Grater, mixing bowl and muffin tray.", "serve": "Tomato wedges."}, {"id": "banana-oat-bars", "category": "snacks", "icon": "🍌", "title": "Banana Oat Bars", "description": "Soft baked bars made with banana, oats and raisins.", "time": "25 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "vegan"], "ingredients": ["1 ripe banana", "80g oats", "1 tbsp raisins", "1 tbsp oat milk", "A pinch of cinnamon"], "equipment": "Mixing bowl, fork and small baking tin.", "serve": "Plain yoghurt or fruit."}, {"id": "avocado-crackers", "category": "snacks", "icon": "🥑", "title": "Avocado Crackers", "description": "Soft crackers topped with mashed avocado and tomato.", "time": "5 mins", "fruitveg": "1 portion", "difficulty": "Easy", "tags": ["vegetarian", "vegan"], "ingredients": ["1/2 avocado", "2 soft crackers", "2 cherry tomatoes", "A squeeze of lemon"], "equipment": "Small bowl, fork and knife.", "serve": "Cucumber sticks."}];
+    const categoryButtons = [...document.querySelectorAll("[data-category-filter]")];
+    const dietButtons = [...document.querySelectorAll("[data-diet-filter]")];
+    const recipeCards = [...document.querySelectorAll(".recipe-card")];
+    const searchInput = document.getElementById("recipe-search");
+    const resultsCount = document.getElementById("results-count");
+    const emptyState = document.getElementById("empty-state");
+    const clearFiltersButton = document.getElementById("clear-filters");
+    const plannerGrid = document.getElementById("planner-grid");
+    const shoppingList = document.getElementById("weekly-shopping-list");
+
+    let selectedCategory = "all";
+    const selectedDietTags = new Set();
+    const selectedRecipeIds = new Set();
+    const plan = {};
+
+    function updateRecipes() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      recipeCards.forEach((card) => {
+        const categoryMatches =
+          selectedCategory === "all" || card.dataset.category === selectedCategory;
+        const cardTags = card.dataset.tags.split(" ").filter(Boolean);
+        const dietMatches =
+          selectedDietTags.size === 0 ||
+          [...selectedDietTags].every((tag) => cardTags.includes(tag));
+        const searchableText = `${card.dataset.search} ${card.textContent}`.toLowerCase();
+        const searchMatches = !searchTerm || searchableText.includes(searchTerm);
+        const shouldShow = categoryMatches && dietMatches && searchMatches;
+        card.classList.toggle("hidden", !shouldShow);
+        if (shouldShow) visibleCount += 1;
+      });
+
+      document.querySelectorAll(".meal-section").forEach(section => {
+        const visibleCards = [...section.querySelectorAll(".recipe-card")].some(card => !card.classList.contains("hidden"));
+        section.classList.toggle("hidden", !visibleCards);
+      });
+
+      resultsCount.textContent = `${visibleCount} meal idea${visibleCount === 1 ? "" : "s"}`;
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedCategory = button.dataset.categoryFilter;
+        updateRecipes();
+      });
+    });
+
+    dietButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const tag = button.dataset.dietFilter;
+        button.classList.toggle("active");
+        selectedDietTags.has(tag) ? selectedDietTags.delete(tag) : selectedDietTags.add(tag);
+        updateRecipes();
+      });
+    });
+
+    searchInput.addEventListener("input", updateRecipes);
+
+    clearFiltersButton.addEventListener("click", () => {
+      selectedCategory = "all";
+      selectedDietTags.clear();
+      searchInput.value = "";
+      categoryButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.categoryFilter === "all");
+      });
+      dietButtons.forEach((button) => button.classList.remove("active"));
+      updateRecipes();
+    });
+
+    document.querySelectorAll("[data-scroll]").forEach(button => {
+      button.addEventListener("click", () => {
+        const carousel = document.getElementById(`${button.dataset.scroll}-carousel`);
+        carousel.scrollBy({
+          left: Number(button.dataset.direction) * Math.min(carousel.clientWidth * 0.85, 700),
+          behavior: "smooth"
+        });
+      });
+    });
+
+    document.querySelectorAll(".planner-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.recipeId;
+        if (selectedRecipeIds.has(id)) {
+          selectedRecipeIds.delete(id);
+          button.classList.remove("selected");
+          button.textContent = "Add to weekly plan";
+          Object.keys(plan).forEach(key => {
+            if (plan[key] === id) delete plan[key];
+          });
+        } else {
+          selectedRecipeIds.add(id);
+          button.classList.add("selected");
+          button.textContent = "Added to weekly plan";
+        }
+        renderPlanner();
+      });
+    });
+
+    const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+    const meals = ["Breakfast","Lunch","Dinner","Snack"];
+
+    function renderPlanner() {
+      const selectedRecipes = recipes.filter(recipe => selectedRecipeIds.has(recipe.id));
+
+      plannerGrid.innerHTML = `
+        <div class="planner-header">Meal</div>
+        ${days.map(day => `<div class="planner-header">${day}</div>`).join("")}
+        ${meals.map(meal => `
+          <div class="planner-row-label">${meal}</div>
+          ${days.map(day => {
+            const key = `${day}-${meal}`;
+            const compatible = selectedRecipes.filter(recipe =>
+              meal === "Snack" ? recipe.category === "snacks" : recipe.category === meal.toLowerCase()
+            );
+            return `
+              <div class="planner-cell">
+                <select data-plan-key="${key}">
+                  <option value="">Choose recipe</option>
+                  ${compatible.map(recipe => `
+                    <option value="${recipe.id}" ${plan[key] === recipe.id ? "selected" : ""}>${recipe.title}</option>
+                  `).join("")}
+                </select>
+              </div>`;
+          }).join("")}
+        `).join("")}
+      `;
+
+      plannerGrid.querySelectorAll("select").forEach(select => {
+        select.addEventListener("change", () => {
+          if (select.value) plan[select.dataset.planKey] = select.value;
+          else delete plan[select.dataset.planKey];
+          renderShoppingList();
+        });
+      });
+
+      renderShoppingList();
+    }
+
+    function parseFraction(value) {
+      const text = String(value || "").trim();
+
+      if (/^\d+\s+\d+\/\d+$/.test(text)) {
+        const [whole, fraction] = text.split(/\s+/);
+        const [numerator, denominator] = fraction.split("/").map(Number);
+        return Number(whole) + numerator / denominator;
+      }
+
+      if (/^\d+\/\d+$/.test(text)) {
+        const [numerator, denominator] = text.split("/").map(Number);
+        return numerator / denominator;
+      }
+
+      const number = Number(text);
+      return Number.isFinite(number) ? number : null;
+    }
+
+    function formatNumber(value) {
+      const rounded = Math.round(value * 1000) / 1000;
+      const whole = Math.floor(rounded);
+      const fraction = rounded - whole;
+
+      const fractions = [
+        [0.125, "1/8"],
+        [0.25, "1/4"],
+        [1 / 3, "1/3"],
+        [0.5, "1/2"],
+        [2 / 3, "2/3"],
+        [0.75, "3/4"]
+      ];
+
+      const match = fractions.find(([decimal]) => Math.abs(fraction - decimal) < 0.02);
+
+      if (match) {
+        return whole ? `${whole} ${match[1]}` : match[1];
+      }
+
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+    }
+
+    function normaliseName(value) {
+      let name = String(value || "")
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, "")
+        .replace(/,\s*.*/, "")
+        .replace(/\b(smooth|grated|diced|chopped|cooked|ripe|finely|soft|toasted|crushed)\b/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const aliases = {
+        "chickpea": "chickpeas",
+        "chickpeas": "chickpeas",
+        "nut butters": "nut butter",
+        "smooth nut butter": "nut butter",
+        "mixed bean": "mixed beans",
+        "berry": "berries",
+        "tomato": "tomatoes",
+        "potato": "potatoes",
+        "egg": "eggs"
+      };
+
+      return aliases[name] || name;
+    }
+
+    function singularDisplayName(name) {
+      const singulars = {
+        chickpeas: "chickpea",
+        "mixed beans": "mixed bean",
+        berries: "berry",
+        tomatoes: "tomato",
+        potatoes: "potato",
+        eggs: "egg"
+      };
+      return singulars[name] || name.replace(/s$/, "");
+    }
+
+    function pluralDisplayName(name) {
+      const plurals = {
+        chickpea: "chickpeas",
+        chickpeas: "chickpeas",
+        "mixed bean": "mixed beans",
+        "mixed beans": "mixed beans",
+        berry: "berries",
+        berries: "berries",
+        tomato: "tomatoes",
+        tomatoes: "tomatoes",
+        potato: "potatoes",
+        potatoes: "potatoes",
+        egg: "eggs",
+        eggs: "eggs",
+        slice: "slices",
+        tortilla: "tortillas",
+        banana: "bananas",
+        apple: "apples",
+        peach: "peaches",
+        avocado: "avocados",
+        cracker: "crackers"
+      };
+
+      if (plurals[name]) return plurals[name];
+      if (name.endsWith("s")) return name;
+      return `${name}s`;
+    }
+
+    function parseIngredient(ingredient) {
+      const source = String(ingredient || "").trim();
+
+      const descriptive = source.match(
+        /^(a little|a pinch|a small handful|a handful)\s+(?:of\s+)?(.+)$/i
+      );
+
+      if (descriptive) {
+        const descriptorMap = {
+          "a little": "little",
+          "a pinch": "pinch",
+          "a small handful": "small handful",
+          "a handful": "handful"
+        };
+
+        const descriptor = descriptorMap[descriptive[1].toLowerCase()];
+        const name = normaliseName(descriptive[2]);
+
+        return {
+          key: `descriptive|${name}`,
+          name,
+          type: "descriptive",
+          quantity: 1,
+          descriptor
+        };
+      }
+
+      const measured = source.match(
+        /^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*(kg|g|ml|l|tbsp|tsp)?\b\s*(.*)$/i
+      );
+
+      if (!measured) {
+        const name = normaliseName(source);
+        return {
+          key: `text|${name}`,
+          name,
+          type: "text",
+          quantity: 1
+        };
+      }
+
+      const quantity = parseFraction(measured[1]);
+      const originalUnit = (measured[2] || "count").toLowerCase();
+      let remainder = measured[3].trim();
+
+      // Size words are useful to display but should not prevent matching
+      // "1 small carrot" with "1/4 carrot".
+      remainder = remainder.replace(/^(small|medium|large)\s+/i, "");
+
+      const name = normaliseName(remainder);
+
+      const unitConversions = {
+        kg: { family: "mass", baseUnit: "g", multiplier: 1000 },
+        g: { family: "mass", baseUnit: "g", multiplier: 1 },
+        l: { family: "liquid", baseUnit: "ml", multiplier: 1000 },
+        ml: { family: "liquid", baseUnit: "ml", multiplier: 1 },
+        tbsp: { family: "spoon", baseUnit: "tsp", multiplier: 3 },
+        tsp: { family: "spoon", baseUnit: "tsp", multiplier: 1 },
+        count: { family: "count", baseUnit: "count", multiplier: 1 }
+      };
+
+      const conversion = unitConversions[originalUnit];
+
+      return {
+        key: `${conversion.family}|${name}`,
+        name,
+        type: conversion.family,
+        quantity: quantity * conversion.multiplier,
+        baseUnit: conversion.baseUnit
+      };
+    }
+
+    function formatSpoonQuantity(totalTeaspoons) {
+      const tablespoons = Math.floor(totalTeaspoons / 3);
+      const teaspoons = totalTeaspoons - tablespoons * 3;
+      const parts = [];
+
+      if (tablespoons) {
+        parts.push(`${formatNumber(tablespoons)} tbsp`);
+      }
+
+      if (teaspoons > 0.001) {
+        parts.push(`${formatNumber(teaspoons)} tsp`);
+      }
+
+      return parts.join(" + ");
+    }
+
+    function formatCombinedIngredient(item) {
+      if (item.type === "descriptive") {
+        const descriptorNames = {
+          little: item.quantity === 1 ? "A little" : `${item.quantity} small amounts of`,
+          pinch: item.quantity === 1 ? "A pinch of" : `${item.quantity} pinches of`,
+          "small handful": item.quantity === 1 ? "A small handful of" : `${item.quantity} small handfuls of`,
+          handful: item.quantity === 1 ? "A handful of" : `${item.quantity} handfuls of`
+        };
+
+        return `${descriptorNames[item.descriptor]} ${item.name}`;
+      }
+
+      if (item.type === "text") {
+        return item.name.charAt(0).toUpperCase() + item.name.slice(1);
+      }
+
+      if (item.type === "mass") {
+        const name = pluralDisplayName(item.name);
+        return `${formatNumber(item.quantity)}g ${name}`;
+      }
+
+      if (item.type === "liquid") {
+        return `${formatNumber(item.quantity)}ml ${item.name}`;
+      }
+
+      if (item.type === "spoon") {
+        return `${formatSpoonQuantity(item.quantity)} ${item.name}`;
+      }
+
+      const displayName =
+        Math.abs(item.quantity - 1) < 0.001
+          ? singularDisplayName(item.name)
+          : pluralDisplayName(item.name);
+
+      return `${formatNumber(item.quantity)} ${displayName}`;
+    }
+
+    function renderShoppingList() {
+      const combined = new Map();
+
+      // Every timetable occurrence contributes its full ingredient quantity.
+      Object.values(plan).forEach(recipeId => {
+        const recipe = recipes.find(item => item.id === recipeId);
+        if (!recipe) return;
+
+        recipe.ingredients.forEach(rawIngredient => {
+          const ingredient = parseIngredient(rawIngredient);
+          const existing = combined.get(ingredient.key);
+
+          if (existing) {
+            existing.quantity += ingredient.quantity;
+          } else {
+            combined.set(ingredient.key, { ...ingredient });
+          }
+        });
+      });
+
+      const rows = [...combined.values()]
+        .map(formatCombinedIngredient)
+        .sort((a, b) => a.localeCompare(b));
+
+      shoppingList.innerHTML = rows.length
+        ? rows.map(row => `<li>${row}</li>`).join("")
+        : "<li>Select and schedule recipes to create your list.</li>";
+    }
+
+    document.getElementById("clear-plan").addEventListener("click", () => {
+      selectedRecipeIds.clear();
+      Object.keys(plan).forEach(key => delete plan[key]);
+      document.querySelectorAll(".planner-button").forEach(button => {
+        button.classList.remove("selected");
+        button.textContent = "Add to weekly plan";
+      });
+      renderPlanner();
+    });
+
+    document.getElementById("copy-shopping-list").addEventListener("click", async () => {
+      const items = [...shoppingList.querySelectorAll("li")].map(li => li.textContent).join("\n");
+      try {
+        await navigator.clipboard.writeText(items);
+        const button = document.getElementById("copy-shopping-list");
+        const original = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(() => button.textContent = original, 1200);
+      } catch (error) {
+        alert("Copying was not available in this browser.");
+      }
+    });
+
+    updateRecipes();
+    renderPlanner();
+  </script>
+</body>
+</html>
